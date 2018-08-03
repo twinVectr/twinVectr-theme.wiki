@@ -20,14 +20,14 @@ Heres an example of intercepting an action to change the app’s current theme:
 
 **middleware/CHANGE_THEME.js**
 
-`middleware.CHANGE_THEME = (store) => (next) => (action) => {`
-  `if (action.type === 'CHANGE_THEME') {`
-    `if (localStorage.getItem('theme') !== action.payload) {`
-      `localStorage.setItem('theme', action.payload);`
-    `}`
-  `}`
-  return next(action);
-}
+``middleware.CHANGE_THEME = (store) => (next) => (action) => {``
+  ``if (action.type === 'CHANGE_THEME') {``
+    ``if (localStorage.getItem('theme') !== action.payload) {``
+      ``localStorage.setItem('theme', action.payload);``
+    ``}``
+  ``}``
+  `return next(action);`
+`}`
 
 
 In your applications initialize file, you can then configure it to dispatch an action to read the previous theme from localStorage upon connection:
