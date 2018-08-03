@@ -11,19 +11,21 @@ Redux middleware allows you to intercept your actions by running them through a 
 Heres an example of intercepting an action to change the app’s current theme:
 
 **components/theme_switcher.js:**
-store.dispatch({
-  type: 'CHANGE_THEME',
-  payload: 'light'
-});
+
+`store.dispatch({`
+  `type: 'CHANGE_THEME',`
+  `payload: 'light'`
+`});`
 
 
 **middleware/CHANGE_THEME.js**
-middleware.CHANGE_THEME = (store) => (next) => (action) => {
-  if (action.type === 'CHANGE_THEME') {
-    if (localStorage.getItem('theme') !== action.payload) {
-      localStorage.setItem('theme', action.payload);
-    }
-  }
+
+`middleware.CHANGE_THEME = (store) => (next) => (action) => {`
+  `if (action.type === 'CHANGE_THEME') {`
+    `if (localStorage.getItem('theme') !== action.payload) {`
+      `localStorage.setItem('theme', action.payload);`
+    `}`
+  `}`
   return next(action);
 }
 
@@ -31,10 +33,11 @@ middleware.CHANGE_THEME = (store) => (next) => (action) => {
 In your applications initialize file, you can then configure it to dispatch an action to read the previous theme from localStorage upon connection:
 
 **initialize.js**
-store.dispatch({
-  type: 'CHANGE_THEME',
-  payload: localStorage.getItem('theme') || 'dark'
-});
+
+`store.dispatch({`
+  `type: 'CHANGE_THEME',`
+  `payload: localStorage.getItem('theme') || 'dark'`
+`});`
 
 
 To summarize:
