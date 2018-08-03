@@ -2,7 +2,7 @@ LocalStorage is one of many powerful tools at your disposal as a Web Developer. 
 
 In the following section, I am going to talk about how to use localStorage and where it fits within your application.
 
-Enter Redux middleware:
+**Enter Redux middleware:**
 One implementation that I have found to work well within the context a Redux application is to do the majority of your localStorage interaction in your Redux middleware. (If you are not familiar with middleware, check out this in-depth article: https://medium.com/@meagle/understanding-87566abcfb7).
 
 Redux middleware allows you to intercept your actions by running them through a block of code before they hit your reducers. This is a great place to interact with localStorage. Simply create a listener for an action and read from it’s payload to persist data.
@@ -10,15 +10,31 @@ Redux middleware allows you to intercept your actions by running them through a 
 > create a listener for an action and read from it’s payload to persist data
 Heres an example of intercepting an action to change the app’s current theme:
 
-components/theme_switcher.js:
+**components/theme_switcher.js:**
+store.dispatch({
+  type: 'CHANGE_THEME',
+  payload: 'light'
+});
 
 
-middleware/CHANGE_THEME.js
+**middleware/CHANGE_THEME.js**
+middleware.CHANGE_THEME = (store) => (next) => (action) => {
+  if (action.type === 'CHANGE_THEME') {
+    if (localStorage.getItem('theme') !== action.payload) {
+      localStorage.setItem('theme', action.payload);
+    }
+  }
+  return next(action);
+}
 
 
 In your applications initialize file, you can then configure it to dispatch an action to read the previous theme from localStorage upon connection:
 
-initialize.js
+**initialize.js**
+store.dispatch({
+  type: 'CHANGE_THEME',
+  payload: localStorage.getItem('theme') || 'dark'
+});
 
 
 To summarize:
@@ -38,3 +54,5 @@ you want to extend the utility of your actions
 See more:
 
 https://developer.mozilla.org/en/docs/Web/API/Window/localStorage
+
+Refer: https://blog.cloudboost.io/persisting-data-with-localstorage-and-redux-middleware-4760fd6afdef
